@@ -1,0 +1,17 @@
+{
+  "version": "0.1.0",
+  "status": "illustrative",
+  "note": "Datos ficticios para diseñar contratos; no representan servicios existentes ni autorizan operaciones reales.",
+  "clients": [{"id":"cf-demo-001","code":"CF-DEMO-001","name":"Cliente de demostración"}],
+  "users": [{"id":"user-demo-001","name":"Ejecutivo de demostración","role":"EJECUTIVO_COMERCIAL"}],
+  "campaigns": [{"id":"campaign-demo-001","code":"DEMO-001","name":"Campaña de demostración","clientId":"cf-demo-001","ownerId":"user-demo-001","status":"BORRADOR","billingStatus":null,"version":0}],
+  "inventory": [{"id":"asset-demo-001","code":"ACT-DEMO-001","name":"Activo de demostración","type":"ASSET","unit":"DIA","context":"LOCAL"},{"id":"capacity-demo-001","code":"CAP-DEMO-001","name":"Capacidad de demostración","type":"CAPACITY","unit":"IMPRESION","context":"PLATAFORMA"}],
+  "packages": [{"id":"package-demo-001","name":"Paquete de demostración","version":1,"componentIds":["asset-demo-001","capacity-demo-001"]}],
+  "availability": [{"resourceId":"asset-demo-001","status":"AVAILABLE","asOf":"2026-12-08T12:00:00Z"}],
+  "pricing": [{"resourceId":"asset-demo-001","currency":"USD","unit":"DIA","reference":"100.00","suggested":"100.00","final":"100.00"}],
+  "operationalPlans": [{"id":"plan-demo-001","campaignId":"campaign-demo-001","status":"PENDIENTE_PLANIFICACION","responsibleId":null}],
+  "tasks": [{"id":"task-demo-001","planId":"plan-demo-001","name":"Tarea de demostración","status":"PENDIENTE"}],
+  "notifications": [{"id":"notification-demo-001","message":"Notificación de demostración","status":"NO_LEIDA"}],
+  "report": {"asOf":"2026-12-08T12:00:00Z","metrics":[{"name":"campanas","value":1,"unit":"campaña"}]},
+  "integrationStates": [{"name":"ws_cf","status":"MOCK"},{"name":"email","status":"MOCK"},{"name":"files","status":"MOCK"},{"name":"ai","status":"MOCK"}]
+}

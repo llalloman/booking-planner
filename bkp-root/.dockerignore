@@ -1,0 +1,8 @@
+*/*/*/*-sources.jar
+*/*/*/*-plain.jar
+.git/
+.gradle/
+node_modules/
+.env
+.env.*
+*.log

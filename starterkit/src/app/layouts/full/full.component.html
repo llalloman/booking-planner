@@ -1,0 +1,45 @@
+<mat-sidenav-container class="mainWrapper cf-layout" [class.cf-sidebar-closed]="!options.sidenavOpened && !isOver" [class.cf-sidebar-compact]="options.sidenavCollapsed && options.sidenavOpened && !isOver" [class.sidebarNav-mini]="options.sidenavCollapsed && options.sidenavOpened && !isOver" autosize [dir]="options.dir!">
+  <mat-sidenav #leftsidenav id="navegacion-principal" class="sidebarNav"
+    [mode]="isOver ? 'over' : 'side'"
+    [opened]="options.sidenavOpened && !isOver"
+    (openedChange)="onSidenavOpenedChange($event)"
+    (closedStart)="onSidenavClosedStart()"
+    (click)="onMenuSelection($event)">
+    <div class="flex-layout">
+      @if (!isOver) {
+        <button mat-icon-button type="button" class="cf-sidebar-toggle" (click)="toggleCollapsed()"
+          [attr.aria-label]="options.sidenavCollapsed ? 'Expandir menú' : 'Minimizar menú'"
+          [attr.title]="options.sidenavCollapsed ? 'Expandir menú' : 'Minimizar menú'">
+          <mat-icon>{{ options.sidenavCollapsed ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+        </button>
+      }
+      <app-sidebar [showToggle]="isOver" (toggleMobileNav)="sidenav.close()"></app-sidebar>
+      <ng-scrollbar class="position-relative" style="height: 100%">
+        <mat-nav-list class="sidebar-list" aria-label="Navegación principal">
+          @for (item of navItems; track item.displayName || item.navCap) {
+            <app-nav-item [item]="item"></app-nav-item>
+          }
+        </mat-nav-list>
+      </ng-scrollbar>
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content #content class="contentWrapper">
+    <header class="cf-topbar">
+      <button mat-icon-button type="button" class="cf-menu" (click)="sidenav.toggle()" aria-label="Abrir o cerrar el menú" aria-controls="navegacion-principal" [attr.aria-expanded]="leftsidenav.opened">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <div class="cf-topbar__search"><mat-icon aria-hidden="true">search</mat-icon><span>Búsqueda global · campañas, activos y clientes</span></div>
+      <span class="cf-topbar__notification" aria-label="Notificaciones, vista ilustrativa"><mat-icon aria-hidden="true">notifications_none</mat-icon></span>
+      <a class="cf-topbar__profile" routerLink="/perfil" aria-label="Abrir mi perfil y cuenta">
+        <span class="cf-topbar__avatar" aria-hidden="true">{{ session.identidad()?.iniciales || 'U' }}</span>
+        <div class="cf-topbar__identity"><strong>{{ session.identidad()?.nombre || 'Usuario' }}</strong><small>{{ session.identidad()?.usuario || 'Cuenta autenticada' }}</small></div>
+        <mat-icon aria-hidden="true">keyboard_arrow_up</mat-icon></a>
+    </header>
+    <main class="cf-main"><router-outlet (activate)="onRouteActivated()" /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
+
+
+
+
+

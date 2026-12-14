@@ -1,0 +1,72 @@
+<section class="perfil" aria-labelledby="perfil-titulo">
+  <nav class="perfil__breadcrumb" aria-label="Ruta de navegación"><a routerLink="/starter">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Mi perfil</span></nav>
+  <header class="perfil__header">
+    <div><h1 id="perfil-titulo">Mi perfil y cuenta</h1><p>Administra tu información, roles operativos y preferencias personales.</p></div>
+    <button mat-flat-button class="perfil__guardar" type="button" [disabled]="(estado() !== 'listo' && estado() !== 'error') || !cambios()" (click)="guardar()"><i-tabler name="device-floppy" aria-hidden="true" />Guardar cambios</button>
+  </header>
+  @if (cuentaError()) { <p role="alert">No fue posible abrir la cuenta de Keycloak. Inténtalo nuevamente.</p> }
+  <div class="perfil__grid">
+    <mat-card class="tarjeta contacto"><mat-card-content>
+      <div class="usuario"><div class="usuario__avatar">{{ session.identidad()?.iniciales || 'U' }}</div>
+        <div><h2>{{ session.identidad()?.nombre || 'Usuario' }}</h2><p>{{ session.identidad()?.usuario || 'Cuenta autenticada' }}</p><small>Cambio de foto no disponible</small><span class="usuario__estado"><i-tabler name="check" aria-hidden="true" />Usuario activo</span></div>
+      </div>
+      <mat-divider />
+      <h3 class="contacto__titulo">DATOS DE CONTACTO</h3>
+      <dl class="datos">
+        <div><dt>Correo corporativo</dt><dd><i-tabler name="mail" aria-hidden="true" />{{ session.identidad()?.correo || 'No disponible' }}</dd></div>
+        <div><dt>Teléfono</dt><dd><i-tabler name="phone" aria-hidden="true" />No disponible</dd></div>
+        <div><dt>Identificador</dt><dd><i-tabler name="user" aria-hidden="true" />{{ session.identidad()?.identificador || 'No disponible' }}</dd></div>
+      </dl>
+      <button mat-stroked-button class="ancho" type="button" (click)="abrirCuenta()"><i-tabler name="pencil" aria-hidden="true" />Editar datos personales</button>
+      <p class="nota">La edición se realiza de forma segura en la cuenta de Keycloak.</p>
+    </mat-card-content></mat-card>
+    <div class="perfil__principal">
+      <mat-card class="tarjeta roles"><mat-card-content>
+        <h2>Roles y alcance operativo</h2><p class="subtitulo">Roles incluidos en el token para este realm y cliente.</p>
+        <div class="roles__lista">
+          @for (rol of session.identidad()?.roles || []; track rol; let indice = $index) {
+            <div class="rol"><span class="rol__icono" [class.azul]="indice % 3 === 0" [class.vino]="indice % 3 === 1" [class.verde]="indice % 3 === 2"><i-tabler name="star" aria-hidden="true" /></span>
+              <div class="rol__texto"><strong>{{ rol }}</strong></div><span class="rol__estado"><i-tabler name="check" aria-hidden="true" />Asignado</span></div>
+          } @empty {
+            <p class="subtitulo">No hay roles disponibles en el token.</p>
+          }
+        </div>
+        <mat-divider /><p class="alcance"><i-tabler name="map-pin" aria-hidden="true" />El alcance operativo aún no está conectado.</p>
+      </mat-card-content></mat-card>
+      <div class="perfil__opciones">
+        <mat-card class="tarjeta"><mat-card-content>
+          <h2>Preferencias</h2><p class="subtitulo">Estas opciones guardan tu selección; el envío de avisos aún no está implementado.</p>
+          @if (estado() === 'cargando') { <p role="status">Cargando preferencias…</p> }
+          @if (estado() === 'guardando') { <p role="status">Guardando preferencias…</p> }
+          @if (mensaje()) { <p class="preferencias__mensaje" [class.preferencias__mensaje--error]="estado() === 'error' || estado() === 'conflicto' || estado() === 'indeterminado' || estado() === 'sesion' || estado() === 'denegado'" role="status">{{ mensaje() }}</p> }
+          @if ((estado() === 'error' || estado() === 'conflicto') && cambios()) { <p role="status">Cambios sin guardar. Al recargar se reemplazarán por los valores guardados.</p> }
+          @if (estado() === 'indeterminado' && cambios()) { <p role="status">El resultado del guardado no está confirmado. Al recargar se reemplazarán los cambios mostrados por los valores guardados.</p> }
+          @if (estado() === 'error' || estado() === 'conflicto' || estado() === 'indeterminado') {
+            <button mat-stroked-button class="preferencias__recargar" type="button" (click)="cargar()">Recargar preferencias guardadas</button>
+          }
+          @for (preferencia of preferencias; track preferencia.nombre) {
+            <div class="preferencia"><i-tabler class="preferencia__icono" [name]="preferencia.icono" aria-hidden="true" />
+              <div><strong>{{ preferencia.nombre }}</strong><small>{{ preferencia.descripcion }}</small></div>
+              <mat-slide-toggle [checked]="valores()[preferencia.clave]" [disabled]="estado() !== 'listo' && estado() !== 'error'" [aria-label]="preferencia.nombre" (change)="cambiar(preferencia.clave, $event.checked)" />
+            </div>
+          }
+        </mat-card-content></mat-card>
+        <mat-card class="tarjeta seguridad"><mat-card-content>
+          <h2>Seguridad y sesión</h2>
+          <div class="sesion"><i-tabler name="device-mobile" aria-hidden="true" /><div><strong>Sesión autenticada</strong><small>Administrada por Keycloak</small></div></div>
+          <button mat-stroked-button class="ancho" type="button" (click)="abrirCuenta()"><i-tabler name="key" aria-hidden="true" />Revisar seguridad</button>
+          <button mat-stroked-button class="ancho cerrar" type="button" (click)="session.cerrarSesion()"><i-tabler name="logout" aria-hidden="true" />Cerrar sesión</button>
+        </mat-card-content></mat-card>
+      </div>
+    </div>
+    <mat-card class="tarjeta actividad"><mat-card-content><h2>Actividad reciente de la cuenta</h2>
+      <p class="subtitulo">Actividad no disponible: aún no hay un servicio conectado.</p></mat-card-content></mat-card>
+  </div>
+</section>
+
+
+
+
+
+
+

@@ -1,0 +1,35 @@
+@if (item.navCap) {
+  <div mat-subheader class="nav-caption">{{ item.navCap }}</div>
+} @else if (item.children?.length) {
+  <button #submenuButton mat-list-item type="button" class="menu-list-item"
+    [class.expanded]="expanded" [disabled]="!!item.disabled"
+    [attr.aria-expanded]="expanded" [attr.aria-controls]="submenuId" (click)="toggle()" (keydown.escape)="cerrarConEscape($event)">
+    <i-tabler class="routeIcon" [name]="item.iconName || 'point'" matListItemIcon />
+    <span class="hide-menu">{{ item.displayName | translate }}</span>
+    <mat-icon class="arrow-icon" aria-hidden="true">{{ expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+  </button>
+} @else if (item.external && item.route && !item.disabled) {
+  <a mat-list-item class="menu-list-item" [href]="item.route" target="_blank" rel="noopener noreferrer">
+    <i-tabler class="routeIcon" [name]="item.iconName || 'point'" matListItemIcon />
+    <span class="hide-menu">{{ item.displayName | translate }}</span>
+  </a>
+} @else {
+  <a mat-list-item class="menu-list-item" [routerLink]="item.disabled || !item.route ? null : item.route"
+    routerLinkActive="activeMenu" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ paths: 'exact', queryParams: 'ignored', matrixParams: 'ignored', fragment: 'ignored' }"
+    [disabled]="!!item.disabled || !item.route" [attr.tabindex]="item.disabled || !item.route ? -1 : null"
+    [attr.title]="item.disabled || !item.route ? 'Próximamente' : item.displayName"
+    [attr.aria-label]="item.disabled || !item.route ? (item.displayName + ' - Próximamente') : null">
+    <i-tabler class="routeIcon" [name]="item.iconName || 'point'" matListItemIcon />
+    <span class="hide-menu">{{ item.displayName | translate }}</span>
+  </a>
+}
+@if (item.children?.length) {
+  <div [id]="submenuId" [hidden]="!expanded || !!item.disabled" (keydown.escape)="cerrarConEscape($event)">
+    @if (expanded && !item.disabled) {
+      @for (child of item.children; track child.route || child.displayName) {
+        <app-nav-item class="nav-child" [item]="child" [depth]="depth + 1" />
+      }
+    }
+  </div>
+}
+

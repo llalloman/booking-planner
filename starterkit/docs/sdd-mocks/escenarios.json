@@ -1,0 +1,119 @@
+{
+  "version": "0.1.0",
+  "status": "propuesto-no-contractual",
+  "description": "Escenarios ficticios para acordar interfaces; las respuestas no son contratos de CF ni endpoints implementados.",
+  "scenarios": [
+    {
+      "id": "CF-OK",
+      "dependency": "ws_cf",
+      "operation": "buscar_clientes",
+      "outcome": "success",
+      "fixture": "escenario-base.json#/clients"
+    },
+    {
+      "id": "CF-VACIO",
+      "dependency": "ws_cf",
+      "operation": "buscar_clientes",
+      "outcome": "success",
+      "data": []
+    },
+    {
+      "id": "CF-NO-DISPONIBLE",
+      "dependency": "ws_cf",
+      "operation": "buscar_clientes",
+      "outcome": "unavailable",
+      "error": {
+        "code": "DEPENDENCIA_NO_DISPONIBLE",
+        "message": "Servicio de clientes no disponible"
+      }
+    },
+    {
+      "id": "INV-OK",
+      "dependency": "inventory",
+      "operation": "buscar_recursos",
+      "outcome": "success",
+      "fixture": "escenario-base.json#/inventory"
+    },
+    {
+      "id": "INV-SIN-RESULTADOS",
+      "dependency": "inventory",
+      "operation": "buscar_recursos",
+      "outcome": "success",
+      "data": []
+    },
+    {
+      "id": "INV-SIN-DISPONIBILIDAD",
+      "dependency": "inventory",
+      "operation": "consultar_disponibilidad",
+      "outcome": "conflict",
+      "data": {
+        "resourceId": "asset-demo-001",
+        "status": "UNAVAILABLE"
+      }
+    },
+    {
+      "id": "TAR-OK",
+      "dependency": "pricing",
+      "operation": "evaluar",
+      "outcome": "success",
+      "fixture": "escenario-base.json#/pricing"
+    },
+    {
+      "id": "TAR-NO-CONFIGURADA",
+      "dependency": "pricing",
+      "operation": "evaluar",
+      "outcome": "unavailable",
+      "error": {
+        "code": "TARIFA_NO_DISPONIBLE",
+        "message": "Tarifa no disponible en escenario simulado"
+      }
+    },
+    {
+      "id": "OPE-OK",
+      "dependency": "operation",
+      "operation": "consultar_planes",
+      "outcome": "success",
+      "fixture": "escenario-base.json#/operationalPlans"
+    },
+    {
+      "id": "OPE-SIN-PERMISO",
+      "dependency": "operation",
+      "operation": "consultar_planes",
+      "outcome": "forbidden",
+      "error": {
+        "code": "ACCESO_DENEGADO",
+        "message": "Acceso denegado en escenario simulado"
+      }
+    },
+    {
+      "id": "CONFLICTO-VERSION",
+      "dependency": "campaigns",
+      "operation": "guardar_borrador",
+      "outcome": "conflict",
+      "error": {
+        "code": "VERSION_DESACTUALIZADA",
+        "message": "La versión cambió en el escenario simulado"
+      }
+    },
+    {
+      "id": "NOTIFICACION-ERROR",
+      "dependency": "email",
+      "operation": "enviar",
+      "outcome": "unavailable",
+      "error": {
+        "code": "ENVIO_SIMULADO_FALLIDO",
+        "message": "Envío simulado no disponible"
+      }
+    },
+    {
+      "id": "IA-NO-DISPONIBLE",
+      "dependency": "ai",
+      "operation": "interpretar",
+      "outcome": "unavailable",
+      "error": {
+        "code": "ASISTENCIA_NO_DISPONIBLE",
+        "message": "Asistencia simulada no disponible"
+      }
+    }
+  ]
+}

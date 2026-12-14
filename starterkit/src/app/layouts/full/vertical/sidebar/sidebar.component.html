@@ -1,0 +1,9 @@
+<div class="d-flex align-items-center justify-content-between">
+  <div class="branding"><app-branding /></div>
+  @if (showToggle) {
+    <button type="button" mat-icon-button aria-label="Cerrar menú"
+      (click)="toggleMobileNav.emit()" class="d-flex justify-content-center icon-40 align-items-center">
+      <i-tabler name="x" class="icon-20 d-flex" />
+    </button>
+  }
+</div>

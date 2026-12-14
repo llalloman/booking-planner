@@ -1,0 +1,133 @@
+:host { display: block; }
+.perfil { color: #171219; }
+.perfil__breadcrumb { display: flex; gap: 9px; align-items: center; margin-bottom: 14px; color: #817980; font-size: 11px; }
+.perfil__breadcrumb a { color: inherit; text-decoration: none; }
+.perfil__breadcrumb a:hover { text-decoration: underline; }
+.perfil__header { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+h1 { margin: 0; font-size: clamp(25px, 2.5vw, 32px); line-height: 1.2; font-weight: 700; }
+h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.perfil__header p, .subtitulo { margin: 7px 0 0; color: #8b8187; font-size: 12px; }
+.perfil__header { margin-bottom: 28px; }
+.perfil__guardar { --mdc-filled-button-container-shape: 9px; }
+.perfil__guardar:disabled { opacity: .55; }
+.perfil__grid { display: grid; grid-template-columns: minmax(270px, 1fr) minmax(0, 2fr); align-items: start; gap: 22px; }
+.perfil__principal { display: grid; gap: 22px; min-width: 0; }
+.perfil__opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tarjeta { margin: 0; border: 1px solid #E5DFE3; border-radius: 14px; background: white; box-shadow: none; }
+.tarjeta mat-card-content { padding: 22px !important; }
+.usuario { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.usuario__avatar { position: relative; display: grid; place-items: center; width: 74px; height: 74px; flex: 0 0 74px; border-radius: 50%; background: #674154; color: #fff; font-size: 22px; font-weight: 700; }
+.usuario__camara { position: absolute; right: -3px; bottom: 0; display: grid; place-items: center; width: 27px; height: 27px; background: #E51B35; color: #fff; border: 2px solid white; border-radius: 50%; }
+.usuario__camara mat-icon { font-size: 15px; width: 15px; height: 15px; }
+.usuario p { margin: 5px 0; color: #817780; font-size: 12px; }.usuario small { display: block; color: #817780; font-size: 10px; }
+.usuario__estado, .rol__estado { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 20px; background: #e8f7ef; color: #188961; font-size: 11px; white-space: nowrap; }
+.usuario__estado mat-icon, .rol__estado mat-icon { font-size: 15px; height: 15px; width: 15px; }
+.contacto mat-divider { margin: 20px 0; }.contacto__titulo { color: #E51B35; font-size: 10px; font-weight: 700; margin: 0 0 18px; }
+.datos { display: grid; gap: 15px; margin: 0 0 24px; }.datos dt { color: #817780; font-size: 11px; margin-bottom: 6px; }
+.datos dd { display: flex; align-items: center; gap: 12px; margin: 0; padding: 11px 12px; min-height: 42px; background: #F7F5F6; border: 1px solid #E5DFE3; border-radius: 9px; font-size: 11px; overflow-wrap: anywhere; }
+.datos mat-icon, .alcance mat-icon, .preferencia__icono { color: #674154; font-size: 19px; width: 19px; height: 19px; flex-shrink: 0; }
+.ancho { width: 100%; }.nota { margin: 12px 0 0; color: #8b8187; font-size: 10px; line-height: 1.5; }
+.roles__lista { display: grid; gap: 18px; margin: 20px 0; }.rol { display: flex; align-items: center; gap: 14px; }.rol__icono { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; flex: 0 0 38px; }
+.rol__icono.azul { background: #e9f2ff; color: #2f7ed3; }.rol__icono.vino { background: #f4edf1; color: #674154; }.rol__icono.verde { background: #e8f7ef; color: #21936c; }
+.rol__texto { display: grid; gap: 5px; flex: 1; min-width: 0; }.rol__texto strong, .preferencia strong, .sesion strong { font-size: 11px; }.rol__texto small, .preferencia small, .sesion small { font-size: 10px; color: #8b8187; }
+.alcance { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 11px; }
+.preferencia { display: flex; align-items: center; gap: 12px; margin-top: 23px; }.preferencia > div { display: grid; gap: 5px; flex: 1; min-width: 0; }.preferencia mat-slide-toggle { margin-left: auto; }
+.sesion { display: flex; gap: 12px; align-items: center; margin: 20px 0; padding: 16px; border-radius: 10px; background: #e8f7ef; color: #1c8c66; }.sesion div { display: grid; gap: 5px; color: #171219; }.sesion small { color: #759085; }
+.seguridad .ancho + .ancho { margin-top: 10px; }.cerrar:disabled { color: #cd4259; border-color: #f0c8d0; }
+.actividad { grid-column: 1 / -1; }.actividad h2 { font-size: 14px; }.actividad__lista { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 16px; }
+.evento { display: flex; gap: 10px; padding: 0 16px; border-left: 1px solid #e8e3e6; }.evento:first-child { padding-left: 0; border-left: 0; }.evento mat-icon { color: #4b9b7c; width: 17px; height: 17px; font-size: 17px; }.evento div { display: grid; gap: 5px; }.evento small { color: #938990; font-size: 10px; }.evento strong { font-size: 11px; }
+@media (max-width: 1100px) { .perfil__grid { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.5fr); }.perfil__opciones { grid-template-columns: 1fr; } }
+@media (max-width: 767px) { .perfil__header { align-items: flex-start; flex-wrap: wrap; }.perfil__grid { grid-template-columns: 1fr; }.actividad { grid-column: auto; }.actividad__lista { grid-template-columns: 1fr; gap: 14px; }.evento { padding: 0; border-left: 0; }.rol__estado { padding: 4px 6px; } }
+
+/* Controles y estados alineados con la paleta del perfil. */
+.perfil {
+  --mdc-outlined-button-label-text-color: #674154;
+  --mdc-outlined-button-outline-color: #E5DFE3;
+  --mdc-outlined-button-container-shape: 9px;
+  --mat-outlined-button-state-layer-color: #674154;
+  --mdc-switch-selected-track-color: #E51B35;
+  --mdc-switch-selected-hover-track-color: #B70F28;
+  --mdc-switch-selected-focus-track-color: #B70F28;
+  --mdc-switch-selected-pressed-track-color: #B70F28;
+  --mdc-switch-selected-handle-color: #fff;
+  --mdc-switch-selected-hover-handle-color: #fff;
+  --mdc-switch-selected-focus-handle-color: #fff;
+  --mdc-switch-selected-pressed-handle-color: #fff;
+}
+.perfil .cerrar {
+  --mdc-outlined-button-label-text-color: #E51B35;
+  --mdc-outlined-button-outline-color: #f0c8d0;
+  --mat-outlined-button-state-layer-color: #E51B35;
+}
+.perfil button.mat-mdc-outlined-button:not(:disabled) { color: #674154; border-color: #E5DFE3 !important; border-radius: 9px; }
+.perfil button.mat-mdc-outlined-button.cerrar:not(:disabled) { color: #E51B35; border-color: #f0c8d0 !important; }
+.perfil button.perfil__guardar { border-radius: 9px; }
+.perfil button.perfil__guardar:not(:disabled) { background: #E51B35; color: #fff; }
+.perfil mat-slide-toggle {
+  --mat-slide-toggle-selected-track-color: #E51B35;
+  --mat-slide-toggle-selected-hover-track-color: #B70F28;
+  --mat-slide-toggle-selected-focus-track-color: #B70F28;
+  --mat-slide-toggle-selected-pressed-track-color: #B70F28;
+  --mat-slide-toggle-selected-handle-color: #fff;
+  --mat-slide-toggle-selected-hover-handle-color: #fff;
+  --mat-slide-toggle-selected-focus-handle-color: #fff;
+  --mat-slide-toggle-selected-pressed-handle-color: #fff;
+  --mat-slide-toggle-selected-icon-color: #E51B35;
+}
+.preferencias__mensaje { margin: 16px 0 10px; color: #60545c; font-size: 12px; line-height: 1.5; }
+.preferencias__mensaje--error { padding: 10px 12px; border-radius: 9px; background: #fff4ec; color: #754821; }
+.preferencias__recargar { margin-bottom: 2px; }
+
+/* El diseño de cuenta usa superficies de 14 px y controles en rojo CF. */
+.perfil { color: #171219; }
+.perfil__guardar:not(:disabled),
+.perfil button.perfil__guardar:not(:disabled) { background: #E51B35; color: #fff; }
+.usuario__avatar { background: #674154; }
+.contacto__titulo { color: #E51B35; }
+.preferencia { min-height: 48px; }
+.preferencia mat-slide-toggle {
+  --mdc-switch-selected-track-color: #E51B35;
+  --mdc-switch-selected-hover-track-color: #B70F28;
+  --mdc-switch-selected-focus-track-color: #B70F28;
+  --mdc-switch-selected-pressed-track-color: #B70F28;
+  --mdc-switch-selected-handle-color: #fff;
+  --mdc-switch-selected-hover-handle-color: #fff;
+  --mdc-switch-selected-focus-handle-color: #fff;
+  --mdc-switch-selected-pressed-handle-color: #fff;
+  --mdc-switch-unselected-track-color: #E5DFE3;
+  --mdc-switch-unselected-hover-track-color: #D8CDD2;
+  --mdc-switch-unselected-focus-track-color: #D8CDD2;
+  --mdc-switch-unselected-pressed-track-color: #D8CDD2;
+  --mdc-switch-unselected-handle-color: #fff;
+}
+
+
+/* Perfil: tipografía, geometría y controles del sistema de diseño. */
+.perfil { color: #171219; }
+.perfil__breadcrumb { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
+.perfil__header { margin-bottom: 28px; }
+.perfil__header h1 { font-size: 32px; line-height: 40px; }
+.perfil__header p { font-size: 14px; line-height: 20px; }
+.perfil__grid { grid-template-columns: minmax(280px, 342px) minmax(0, 1fr); gap: 24px; }
+.perfil__principal, .perfil__opciones { gap: 24px; }
+.tarjeta { border-color: #e5dfe3; border-radius: 14px; }
+.tarjeta mat-card-content { padding: 24px !important; }
+.tarjeta h2 { font-size: 18px; line-height: 24px; }
+.contacto .usuario h2 { font-size: 20px; }
+.usuario__avatar { width: 76px; height: 76px; flex-basis: 76px; }
+.usuario p, .usuario small, .subtitulo, .nota, .datos dt, .datos dd, .contacto__titulo, .rol__texto strong, .rol__texto small, .preferencia strong, .preferencia small, .sesion strong, .sesion small, .alcance, .usuario__estado, .rol__estado { font-size: 12px; line-height: 18px; }
+.usuario__estado { margin-top: 4px; }
+.datos dd { min-height: 44px; border: 0; background: #f7f5f6; }
+.perfil button.mat-mdc-button-base { min-height: 44px; }
+.perfil i-tabler { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 20px; height: 20px; }
+.perfil i-tabler svg { width: 100%; height: 100%; stroke-width: 1.75; }
+.usuario__estado i-tabler, .rol__estado i-tabler { width: 16px; height: 16px; }
+.rol__icono { width: 40px; height: 40px; flex-basis: 40px; }
+.roles__lista { gap: 24px; margin: 24px 0; }
+.preferencia { gap: 12px; margin-top: 20px; min-height: 46px; }
+.preferencia__icono, .datos i-tabler, .alcance i-tabler { color: #674154; }
+.sesion { min-height: 82px; background: #e8f7ef; }
+.actividad h2 { font-size: 16px; line-height: 24px; }
+.perfil button:focus-visible, .perfil a:focus-visible { outline: 2px solid #674154; outline-offset: 3px; }
+@media (max-width: 1100px) { .perfil__grid { grid-template-columns: minmax(250px, 1fr) minmax(0, 1.5fr); } }
+@media (max-width: 767px) { .perfil__header h1 { font-size: 28px; line-height: 36px; } .perfil__grid { grid-template-columns: minmax(0, 1fr); } .tarjeta mat-card-content { padding: 20px !important; } }

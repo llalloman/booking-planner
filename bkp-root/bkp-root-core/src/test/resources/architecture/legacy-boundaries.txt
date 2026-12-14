@@ -1,0 +1,20 @@
+# Referencias observadas; responsable y plan de retiro pendientes.
+bkp-root-core/src/main/java/ec/com/smx/bkp/campaign/service/CampaignParticipantService.java|ec.com.smx.bkp.user.repository.IUserRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/campaign/service/CampaignService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/campaign/service/CampaignService.java|ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/city/service/CityService.java|ec.com.smx.bkp.country.repository.ICountryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/city/service/CityService.java|ec.com.smx.bkp.region.repository.IRegionRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/enterprise/service/EnterpriseService.java|ec.com.smx.bkp.country.repository.ICountryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/establishment/service/EstablishmentService.java|ec.com.smx.bkp.city.repository.ICityRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/establishment/service/EstablishmentService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/establishment/service/EstablishmentService.java|ec.com.smx.bkp.format.repository.IFormatRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/establishment/service/EstablishmentService.java|ec.com.smx.bkp.region.repository.IRegionRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/establishment/service/EstablishmentService.java|ec.com.smx.bkp.user.repository.IUserRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/format/service/FormatService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/format/service/FormatService.java|ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/region/service/RegionService.java|ec.com.smx.bkp.country.repository.ICountryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/role/service/RoleService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/role/service/UserRoleAssignmentService.java|ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/role/service/UserRoleAssignmentService.java|ec.com.smx.bkp.user.repository.IUserRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/subsidiary/service/SubsidiaryService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
+bkp-root-core/src/main/java/ec/com/smx/bkp/unit/service/UnitService.java|ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository
