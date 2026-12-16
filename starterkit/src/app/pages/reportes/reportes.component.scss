@@ -1,0 +1,33 @@
+:host { display:block; }
+.reportes { color:#171b32; font-size:14px; }
+.encabezado,.titulo-linea,.barra-periodo,.desglose__titulo,.detalle-pie,.prioridad__titulo { display:flex; align-items:center; gap:16px; }
+.encabezado,.titulo-linea,.detalle-pie { justify-content:space-between; }
+.encabezado { align-items:flex-start; margin-bottom:28px; }
+.ruta { color:#a20c3c; font-size:12px; font-weight:700; margin:0 0 12px; }
+h1 { font-size:32px; line-height:40px; margin:0; }
+h2 { font-size:18px; line-height:24px; margin:0; }
+h3 { font-size:14px; margin:0; }
+.descripcion,.seccion-cabecera p { color:#65718d; font-size:12px; line-height:18px; margin:6px 0 0; }
+.demostracion { display:inline-block; padding:7px 16px; border-radius:999px; background:#efe9ff; color:#6746ff; font-size:12px; white-space:nowrap; }
+.barra-periodo { flex-wrap:wrap; margin-bottom:16px; }
+.barra-periodo button,.detalle-pie button,.prioridad button { border-color:#a20c3c; color:#a20c3c; min-height:40px; }
+.barra-periodo .activo { background:#a20c3c; color:white; }
+.espaciador { flex:1; }.periodo-texto { padding:12px 18px; background:#fff; border:1px solid #d7dfeb; border-radius:8px; font-size:12px; }
+.rango { width:280px; }.aviso { color:#6b5770; background:#f3eaf0; border-radius:10px; padding:12px 16px; line-height:1.5; font-size:12px; }
+.panel { margin:0 0 20px; border:1px solid #d7dfeb; border-radius:14px; background:white; box-shadow:none; }
+.panel mat-card-content { padding:20px !important; }
+.filtros { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin:12px 0; }
+.filtros mat-form-field { width:100%; font-size:12px; }
+.buscador-ia .ia-form { display:flex; gap:16px; margin-top:16px; }.ia-form mat-form-field { flex:1; }.ia-form button { min-width:180px; height:48px; }
+.seccion-cabecera { margin:24px 0 16px; }.prioridades { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.prioridad { margin:0; }.prioridad p { color:#65718d; font-size:12px; min-height:38px; }.prioridad button { float:right; }.numero { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#f3e2e9; color:#a20c3c; font-weight:700; }
+.metricas { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin:24px 0 20px; }.metrica { border:1px solid #e5dfe3; border-radius:14px; box-shadow:none; }.metrica mat-card-content { display:grid; gap:12px; padding:16px!important; }.metrica span,.metrica small { color:#65718d; font-size:12px; }.metrica strong { font-size:24px; color:#a20c3c; }.metrica.verde { background:#e4f8f2; }.metrica.verde strong { color:#00a28f; }.metrica.violeta { background:#f0ebff; }.metrica.violeta strong { color:#6746ff; }.metrica.azul { background:#e7f0ff; }.metrica.azul strong { color:#175cd3; }.metrica.rosa { background:#fbe9ef; }.metrica.rosa strong { color:#e51b35; }
+.grafico { display:flex; gap:20px; margin-top:20px; padding:20px; background:#f5f6fa; border-radius:10px; }.grafico__lineas { flex:1; min-width:0; height:180px; background:repeating-linear-gradient(to bottom, transparent 0, transparent 44px, #dce3ed 45px); }.grafico svg { width:100%; height:100%; }.grafico__leyenda { display:grid; align-content:center; gap:14px; color:#6746ff; font-size:12px; }.grafico__leyenda span:first-child { color:#a20c3c; }
+.desgloses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }.desglose { margin:0; }.desglose__titulo { align-items:flex-start; }.icono { display:grid; place-items:center; width:38px; height:38px; border-radius:10px; background:#f1e8ed; color:#674154; }.icono i-tabler { display:inline-flex; width:20px; height:20px; }.mini-metricas { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:18px 0; }.mini-metricas div { display:grid; gap:8px; padding:12px; border-radius:10px; background:#f5f6fa; }.mini-metricas small { font-size:12px; color:#65718d; }.mini-metricas strong { color:#a20c3c; font-size:16px; }.mini-metricas div:nth-child(2) strong { color:#6746ff; }.mini-metricas div:nth-child(3) strong { color:#175cd3; }
+.tabla-wrap { overflow-x:auto; }table { width:100%; border-collapse:collapse; font-size:12px; text-align:left; }th,td { padding:12px 8px; border-bottom:1px solid #e1e6ef; }th { color:#65718d; }tbody tr:nth-child(odd) { background:#f5f6fa; }.detalle-pie { margin-top:16px; }.detalle-pie span { color:#65718d; font-size:12px; }
+.hallazgos { margin-top:20px; }.hallazgo { padding:16px; margin-top:16px; border-radius:10px; background:#f5f0ff; }.hallazgo p { font-size:12px; color:#65718d; }.comparacion__rangos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:20px; }.comparacion__rangos mat-form-field { width:100%; margin-top:16px; }.comparacion__metrica { display:grid; gap:4px; padding:12px 0; border-bottom:1px solid #e5dfe3; }.comparacion__metrica span { color:#65718d; font-size:12px; }.comparacion__metrica strong { color:#6746ff; font-size:24px; }
+button:focus-visible,a:focus-visible { outline:2px solid #674154; outline-offset:2px; }
+@media(max-width:1100px) { .filtros { grid-template-columns:repeat(3,minmax(0,1fr)); }.metricas { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:767px) { h1 { font-size:26px; line-height:34px; }.encabezado { flex-direction:column; }.filtros,.metricas { grid-template-columns:repeat(2,minmax(0,1fr)); }.prioridades,.desgloses,.comparacion__rangos { grid-template-columns:1fr; }.ia-form,.grafico { flex-direction:column; }.rango { width:100%; }.barra-periodo .espaciador { display:none; }.mini-metricas strong { font-size:14px; } }
+.reportes { --mdc-outlined-button-container-shape: 8px; --mdc-outlined-text-field-container-shape: 8px; --mdc-checkbox-selected-checkmark-color: #fff; --mdc-checkbox-selected-icon-color: #674154; --mdc-checkbox-selected-hover-icon-color: #674154; --mdc-checkbox-selected-focus-icon-color: #674154; --mat-checkbox-selected-checkmark-color: #fff; --mat-checkbox-selected-icon-color: #674154; --mat-checkbox-selected-hover-icon-color: #674154; }
+.barra-periodo button:disabled,.detalle-pie button:disabled,.prioridad button:disabled { color:#9b9399; border-color:#e5dfe3; }

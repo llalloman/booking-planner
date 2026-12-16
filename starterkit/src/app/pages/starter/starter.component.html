@@ -1,0 +1,71 @@
+<section class="inicio" aria-labelledby="inicio-titulo">
+  <header class="inicio__encabezado">
+    <div><h1 id="inicio-titulo">Bienvenido, {{ session.identidad()?.nombre || 'Usuario' }}</h1>
+      <p class="subtitulo">Resumen comercial</p></div>
+    <div class="inicio__acciones">
+      <a mat-stroked-button routerLink="/reportes" class="accion-secundaria"><mat-icon aria-hidden="true">arrow_forward</mat-icon>Dashboard ejecutivo</a>
+      <button mat-flat-button type="button" class="accion-primaria" disabled><mat-icon aria-hidden="true">add</mat-icon>Nueva campaña</button>
+    </div>
+  </header>
+  <mat-card class="buscador"><mat-card-content class="buscador__contenido">
+    <div class="buscador__icono" aria-hidden="true"><mat-icon aria-hidden="true">auto_awesome</mat-icon></div>
+    <div class="buscador__texto"><h2>¿Qué espacio necesitas encontrar?</h2>
+      <p>Describe ubicación, fechas, medio y presupuesto. El asistente preparará los filtros por ti.</p></div>
+    <a mat-flat-button routerLink="/buscador" class="buscador__boton">Buscador inteligente <mat-icon aria-hidden="true" iconPositionEnd>search</mat-icon></a>
+  </mat-card-content></mat-card>
+  @if (estado(); as vista) {
+  @if (vista.estado === 'carga') {
+    <p role="status">Cargando información...</p>
+  } @else if (vista.estado === 'vacio') {
+    <p role="status">No hay datos disponibles.</p>
+  } @else if (vista.estado !== 'exito') {
+    <p role="alert">No se pudieron cargar los datos.</p>
+  } @else {
+  @if (vista.simulado) {
+    <p data-testid="origen-datos" role="status">Datos simulados para demostración; no representan información real.</p>
+  }
+  <section class="indicadores" aria-label="Resumen comercial">
+    @for (indicador of vista.datos.indicadores; track indicador.titulo) {
+      <mat-card class="indicador" [class.indicador--indice]="!indicador.icono"><mat-card-content>
+        <div class="indicador__principal">
+          @if (indicador.icono) {
+            <span [class]="'indicador__icono ' + indicador.tono"><mat-icon aria-hidden="true">{{ indicador.icono }}</mat-icon></span>
+          }
+          <div><p class="indicador__titulo">{{ indicador.titulo }}</p><strong>{{ indicador.valor }}</strong></div>
+        </div>
+        <p [class]="'indicador__detalle ' + indicador.tono">{{ indicador.detalle }}</p>
+      </mat-card-content></mat-card>
+    }
+  </section>
+  <div class="inicio__columnas">
+    <mat-card class="panel"><mat-card-content>
+      <div class="panel__cabecera"><div><h2>Campañas que requieren atención</h2>
+        <p class="subtitulo">Prioridades comerciales y operativas</p></div>
+        <button mat-button type="button" class="ver-todas" disabled>Ver todas</button></div>
+      <mat-divider></mat-divider>
+      @for (campana of vista.datos.campanas; track campana.codigo) {
+        <div class="campana">
+          <span [class]="'campana__avatar ' + campana.tono" aria-hidden="true">{{ campana.cliente.charAt(0) }}</span>
+          <div class="campana__datos"><small>{{ campana.cliente }} · {{ campana.codigo }}</small>
+            <strong>{{ campana.nombre }}</strong><small>{{ campana.actualizacion }}</small></div>
+          <span class="campana__estado" [class.campana__estado--confirmada]="campana.tono === 'verde'">{{ campana.estado }}</span>
+          <mat-icon class="campana__flecha" aria-hidden="true">chevron_right</mat-icon>
+        </div>
+      }
+    </mat-card-content></mat-card>
+    <mat-card class="panel"><mat-card-content>
+      <h2>Agenda de hoy</h2><p class="subtitulo">{{ vista.datos.agenda.length }} actividades</p>
+      <div class="agenda-lista">
+        @for (actividad of vista.datos.agenda; track actividad.hora) {
+          <div class="agenda"><span [class]="'agenda__icono ' + actividad.tono"><mat-icon aria-hidden="true">{{ actividad.icono }}</mat-icon></span>
+            <div><strong [class]="actividad.tono">{{ actividad.hora }}</strong><b>{{ actividad.titulo }}</b><small>{{ actividad.detalle }}</small></div></div>
+        }
+      </div>
+    </mat-card-content></mat-card>
+  </div>
+  }
+  }
+</section>
+
+
+

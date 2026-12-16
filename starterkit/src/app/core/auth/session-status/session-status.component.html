@@ -1,0 +1,25 @@
+<main class="estado-sesion">
+  <mat-card><mat-card-content>
+    @if (cerrada) {
+      <h1>Sesión cerrada</h1>
+      <p>Tu sesión ha finalizado. Puedes volver a ingresar cuando lo necesites.</p>
+    } @else if (session.estado() === 'configuracion') {
+      <h1>Falta configurar el acceso</h1>
+      <p>Configura la URL, el realm y el client ID de Keycloak en el archivo de entorno de este ambiente.</p>
+    } @else if (session.estado() === 'error-perfil') {
+      <h1>No se pudo preparar tu perfil</h1>
+      @switch (session.errorPerfil()) {
+        @case (400) { <p>Los datos de la cuenta est?n incompletos. Solicita una revisi?n administrativa.</p> }
+        @case (401) { <p>La sesi?n no pudo validarse. Vuelve a intentarlo.</p> }
+        @case (403) { <p>El acceso fue denegado. Solicita una revisi?n administrativa.</p> }
+        @case (409) { <p>Existe un conflicto con el perfil. Solicita una revisi?n administrativa.</p> }
+        @case (503) { <p>El servicio de perfiles no est? disponible. Contacta al equipo de soporte.</p> }
+        @default { <p>No fue posible conectar con el servicio de perfiles. Vuelve a intentarlo.</p> }
+      }
+    } @else {
+      <h1>No se pudo iniciar la sesión</h1>
+      <p>Comprueba que el servidor de autenticación esté disponible y vuelve a intentarlo.</p>
+    }
+    <button mat-flat-button type="button" (click)="ingresar()">{{ cerrada ? 'Iniciar sesión' : 'Reintentar' }}</button>
+  </mat-card-content></mat-card>
+</main>
