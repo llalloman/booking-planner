@@ -1,0 +1,139 @@
+001 | 01 Sistema de diseño\DS-01 · Fundamentos visuales.png
+002 | 01 Sistema de diseño\DS-02 · Iconografía.png
+003 | 01 Sistema de diseño\DS-03 · Componentes básicos.png
+004 | 01 Sistema de diseño\DS-04 · Estructuras de interfaz.png
+005 | 01 Sistema de diseño\DS-05 · Acciones y datos informativos.png
+006 | 02 Inicio y Cuenta\ACCOUNT-01 · Mi perfil.png
+007 | 02 Inicio y Cuenta\GLOBAL-01 · Búsqueda global · Nestlé.png
+008 | 02 Inicio y Cuenta\HOME-01 · Inicio.png
+009 | 02 Inicio y Cuenta\HOME-01 · Sidebar compact state.png
+010 | 03 Diseño intelligente\BUS-00 · Buscador inteligente · Antes de buscar.png
+011 | 03 Diseño intelligente\BUS-00B · Buscador inteligente · IA · Antes de buscar.png
+012 | 03 Diseño intelligente\BUS-01 · Buscador inteligente · Filtros.png
+013 | 03 Diseño intelligente\BUS-02 · Buscador inteligente · Asistente IA.png
+014 | 03 Diseño intelligente\BUS-03 · Resultados · Cronograma.png
+015 | 03 Diseño intelligente\BUS-04 · Resultados · Mapa.png
+016 | 03 Diseño intelligente\EXPORT-01 · Descargar resultados completos.png
+017 | 04 Campañas\CAM-01 · Listado de campañas.png
+018 | 04 Campañas\CAM-01B · Listado de campañas · Estados colapsados.png
+019 | 04 Campañas\CAM-01B · Selección múltiple.png
+020 | 04 Campañas\CAM-01C · Filtros por activos de campaña.png
+021 | 04 Campañas\CAM-01D · Filtrar facturación · 104_424.png
+022 | 04 Campañas\CAM-01D · Filtrar facturación · 99_3.png
+023 | 04 Campañas\CAM-02 · Nueva campaña · Datos generales.png
+024 | 04 Campañas\CAM-03 · Activos y paquetes · Antes de buscar.png
+025 | 04 Campañas\CAM-03A · Activos y paquetes · Con selección.png
+026 | 04 Campañas\CAM-03B · Activos y paquetes · IA · Antes de buscar.png
+027 | 04 Campañas\CAM-03C · Activos y paquetes · IA · Con selección.png
+028 | 04 Campañas\CAM-03D · Final de góndola · Variantes por cara.png
+029 | 04 Campañas\CAM-03E · Añadir variante comercial.png
+030 | 04 Campañas\CAM-03E · Añadir variante · FG-032-C.png
+031 | 04 Campañas\CAM-03E · Añadir variante · FG-032-LD.png
+032 | 04 Campañas\CAM-03F · Sectores no endémicos.png
+033 | 04 Campañas\CAM-04 · Fechas y capacidad.png
+034 | 04 Campañas\CAM-04A · Editar rangos · VAL-010.png
+035 | 04 Campañas\CAM-04B · Fechas · FG-032-LI.png
+036 | 04 Campañas\CAM-04C · Revista Maxi · Edición y capacidad.png
+037 | 04 Campañas\CAM-04D · TikTok Maxi · Programación.png
+038 | 04 Campañas\CAM-04E · supermaxi.com · Periodo e impresiones.png
+039 | 04 Campañas\CAM-04F · Radio Maxi · Cuñas.png
+040 | 04 Campañas\CAM-04G · Email marketing · Envíos.png
+041 | 04 Campañas\CAM-04H · Degustación · Fechas.png
+042 | 04 Campañas\CAM-05 · Precios.png
+043 | 04 Campañas\CAM-05A · Editar condiciones comerciales.png
+044 | 04 Campañas\CAM-05B · Opciones de tarifario.png
+045 | 04 Campañas\CAM-05C · Editar paquete y tarifas distribuidas.png
+046 | 04 Campañas\CAM-05C0 · Editar componente · FG-032-LI · Lateral izquierda.png
+047 | 04 Campañas\CAM-05C1 · Editar componente · VAL-010 · Valla.png
+048 | 04 Campañas\CAM-05C2 · Editar componente · RAD-005 · Radio Maxi.png
+049 | 04 Campañas\CAM-05C3 · Editar componente · EMM-011 · Email marketing.png
+050 | 04 Campañas\CAM-05D · Editar precio total del paquete.png
+051 | 04 Campañas\CAM-05E · Tarifario único del paquete.png
+052 | 04 Campañas\CAM-06 · Preparar cotización.png
+053 | 04 Campañas\CAM-06A · Cotización generada · V1.png
+054 | 04 Campañas\CAM-06B · Confirmar envío de cotización.png
+055 | 04 Campañas\CAM-07 · Confirmar reserva.png
+056 | 04 Campañas\CAM-07A · Reserva confirmada.png
+057 | 04 Campañas\CAM-08 · Ficha de campaña · Documentos.png
+058 | 04 Campañas\CAM-08A · Adjuntar documento.png
+059 | 04 Campañas\CAM-08B · Consultar documento.png
+060 | 04 Campañas\CAM-09 · Gestionar estado de facturación.png
+061 | 04 Campañas\CAM-09B · Facturada · Adjuntar factura.png
+062 | 04 Campañas\CAM-10 · CANJE · Composición de contraprestación.png
+063 | 04 Campañas\CAM-11 · Convenio y programación de facturas.png
+064 | 04 Campañas\CAM-11A · Editar convenio · Seis facturas.png
+065 | 04 Campañas\CAM-11B · Autorizar fecha de facturación futura.png
+066 | 04 Campañas\EXPORT-01 · Descargar resultados completos.png
+067 | 04 Campañas\REV-13NOV · Decisiones pendientes de validación.png
+068 | 05 Reportes e inteligencia\CF Media Booking Planner — UX & Wireframes(1).zip :: Lightbox ejecutivo · Por departamento/sector.png
+069 | 05 Reportes e inteligencia\CF Media Booking Planner — UX & Wireframes.zip :: Lightbox ejecutivo · Por zona/región.png
+070 | 05 Reportes e inteligencia\DASH-02A · Seleccionar rangos de comparación.png
+071 | 05 Reportes e inteligencia\Lightbox ejecutivo · Campañas por finalizar.png
+072 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por canal.png
+073 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por cliente.png
+074 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por estado de campaña.png
+075 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por facturación.png
+076 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por formato.png
+077 | 05 Reportes e inteligencia\Lightbox ejecutivo · Por medio.png
+078 | 05 Reportes e inteligencia\MON-01 · Centro de monitoreo · Hoy.png
+079 | 05 Reportes e inteligencia\MON-02 · Centro de monitoreo · Desde–Hasta.png
+080 | 05 Reportes e inteligencia\MON-02B · Centro de monitoreo · Últimos 7 días.png
+081 | 05 Reportes e inteligencia\MON-03 · Comparar periodos · Complementario.png
+082 | 05 Reportes e inteligencia\MON-03 · Resultado buscador inteligente.png
+083 | 05 Reportes e inteligencia\MON-04 · Seleccionar Desde–Hasta.png
+084 | 05 Reportes e inteligencia\MON-05 · Analizar hallazgo con Gemini.png
+085 | 05 Reportes e inteligencia\MON-07 · Exportar monitoreo.png
+086 | 05 Reportes e inteligencia\MON-08 · Canales · 330_114.png
+087 | 05 Reportes e inteligencia\MON-08 · Canales · 330_211.png
+088 | 05 Reportes e inteligencia\MON-08 · Canales · 330_308.png
+089 | 05 Reportes e inteligencia\MON-FILTROS · Filtros del monitoreo.png
+090 | 06 Reportes e inteligencia - Ubicación o locales\CF Media Booking Planner — UX & Wireframes.zip :: Lightbox · Por departamento/sector.png
+091 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Campañas por finalizar.png
+092 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Por cliente.png
+093 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Por estado de campaña.png
+094 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Por facturación.png
+095 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Por formato publicitario.png
+096 | 06 Reportes e inteligencia - Ubicación o locales\Lightbox · Por medio.png
+097 | 06 Reportes e inteligencia - Ubicación o locales\LOC-01 · Centro de monitoreo local · Hoy.png
+098 | 07 Inventario\01 Canal\CAN2-01 · Inventario · Canales.png
+099 | 07 Inventario\01 Canal\CAN2-02 · Canal · Pantallas y señalización.png
+100 | 07 Inventario\02 Medio y variantes comerciales\MED2-01 · Inventario · Medios.png
+101 | 07 Inventario\02 Medio y variantes comerciales\MED2-02 · Medio · Revista Maxi.png
+102 | 07 Inventario\02 Medio y variantes comerciales\MED2-03 · Medio · Crear y editar.png
+103 | 07 Inventario\02 Medio y variantes comerciales\MED2-04 · Variante · Crear y editar.png
+104 | 07 Inventario\03 Activos identificables\AST2-01 · Inventario · Activos.png
+105 | 07 Inventario\03 Activos identificables\AST2-02 · Activo · Detalle y edición.png
+106 | 07 Inventario\04 Periodos y capacidad\PER2-01 · Inventario · Periodos y capacidad.png
+107 | 07 Inventario\04 Periodos y capacidad\PER2-02 · Periodo · Nueva edición Revista.png
+108 | 07 Inventario\04 Periodos y capacidad\PER2-03 · Periodo · Nueva programación TikTok.png
+109 | 07 Inventario\04 Periodos y capacidad\PER2-04 · Periodo · Nuevo periodo Web.png
+110 | 07 Inventario\05 Paquetes Comerciales\PAQ2-01 · Inventario · Paquetes comerciales.png
+111 | 07 Inventario\05 Paquetes Comerciales\PAQ2-02 · Paquete · Datos básicos.png
+112 | 07 Inventario\05 Paquetes Comerciales\PAQ2-03 · Paquete · Añadir componentes.png
+113 | 07 Inventario\05 Paquetes Comerciales\PAQ2-04 · Paquete · Precio y distribución.png
+114 | 07 Inventario\05 Paquetes Comerciales\PAQ2-05 · Paquete · Revisión y publicación.png
+115 | 07 Inventario\06 Vistas de apoyo\INV2-01 · Inventario · Resumen.png
+116 | 07 Inventario\06 Vistas de apoyo\UX2-00 · Inventario · Modelo y flujos.png
+117 | 08 Operacion\01 Control operativo por rol\OPE2-01 · Operación · Centro de control.png
+118 | 08 Operacion\01 Control operativo por rol\OPE2-02 · Operación · Mi trabajo.png
+119 | 08 Operacion\01 Control operativo por rol\OPE2-03 · Operación · Calendario y carga.png
+120 | 08 Operacion\02 Ejecución Campaña\OPE2-04 · Campaña · Plan operativo.png
+121 | 08 Operacion\02 Ejecución Campaña\OPE2-05 · Tarea · Evidencia e incidencia.png
+122 | 08 Operacion\03 Equipos, roles y alcance\OPE2-06 · Operación · Equipo y alcance.png
+123 | 08 Operacion\04 Planificación y configuración\OPE2-07 · Tarea · Crear o editar.png
+124 | 08 Operacion\04 Planificación y configuración\OPE2-08 · Operación · Asignación y planificación masiva.png
+125 | 08 Operacion\04 Planificación y configuración\OPE2-09 · Campaña · Crear o editar frente de trabajo.png
+126 | 08 Operacion\05 Evidencias, incidencias y cierre\OPE2-10 · Evidencia · Revisión y aprobación.png
+127 | 08 Operacion\05 Evidencias, incidencias y cierre\OPE2-11 · Incidencia · Detalle y resolución.png
+128 | 08 Operacion\05 Evidencias, incidencias y cierre\OPE2-12 · Campaña · Cierre operativo y retiro.png
+129 | 08 Operacion\06 Acceso, alcance y notificaciones\OPE2-13 · Operación · Asignar perfil y alcance.png
+130 | 08 Operacion\06 Acceso, alcance y notificaciones\OPE2-14 · Operación · Centro de notificaciones.png
+131 | 08 Operacion\06 Acceso, alcance y notificaciones\OPE2-15 · Operación · Preferencias y reglas de notificación.png
+132 | 08 Operacion\07 Comunicación, cambios y plantillas\OPE2-16 · Campaña · Notificar equipo.png
+133 | 08 Operacion\07 Comunicación, cambios y plantillas\OPE2-17 · Campaña · Reconciliar cambios confirmados.png
+134 | 08 Operacion\07 Comunicación, cambios y plantillas\OPE2-18 · Operación · Plantillas operativas.png
+135 | 08 Operacion\OPE2-04B · Plan de trabajo · Tareas individuales.png
+136 | 08 Operacion\OPE3-01 · Implementación de activo · Equipo y tareas.png
+137 | 08 Operacion\OPE3-02 · Asignar todos los activos · Previsualización.png
+138 | 08 Operacion\OPE3-03 · Asignación de activos · Resultado.png
+139 | 08 Operacion\OPE3-04 · Seleccionar colaboradores de implementación.png

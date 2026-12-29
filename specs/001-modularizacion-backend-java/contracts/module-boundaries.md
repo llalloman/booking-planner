@@ -133,3 +133,36 @@ La ejecución `gradlew.bat :bkp-root-core:test --tests "*ModuleBoundariesTest" -
 ## Sombreado de nombres de entidades (T008/T012)
 
 El inspector de firmas respeta la precedencia de parámetros genéricos de método y clase frente a entidades importadas con el mismo nombre, y continúa detectando las referencias explícitas a entidades. La prueba del falso positivo falló antes de la corrección. La regresión de `ModuleBoundariesTest` aprobó 23 pruebas de arquitectura y 17 pruebas de integración H2; la prueba optativa de PostgreSQL quedó omitida. La inspección sigue siendo sintáctica y no cubre todos los tipos indirectos; T008 y T012 permanecen abiertas.
+
+## Inventario operativo de excepciones (28-12-2026)
+
+La columna responsable identifica el dominio técnico propietario del servicio consumidor; la asignación a una persona o equipo requiere confirmación organizacional. Cada acceso es una excepción temporal, no una aprobación del acoplamiento. Antes de retirarlo debe definirse una operación interna del dominio proveedor que preserve autorización, transacción y bloqueos; después eliminar la entrada del inventario y comprobar la regresión. El inventario cubre referencias sintácticas directas, no SQL dinámico, reflexión ni tipos indirectos.
+
+| Servicio consumidor | Referencia al proveedor | Responsable técnico propuesto |
+|---|---|---|
+| `CampaignParticipantService` | `ec.com.smx.bkp.user.repository.IUserRepository` | Dominio `campaign` |
+| `CampaignService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `campaign` |
+| `CampaignService` | `ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository` | Dominio `campaign` |
+| `IdempotentCampaignDraftService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `campaign` |
+| `IdempotentCampaignDraftService` | `ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository` | Dominio `campaign` |
+| `CityService` | `ec.com.smx.bkp.country.repository.ICountryRepository` | Dominio `city` |
+| `CityService` | `ec.com.smx.bkp.region.repository.IRegionRepository` | Dominio `city` |
+| `EnterpriseService` | `ec.com.smx.bkp.country.repository.ICountryRepository` | Dominio `enterprise` |
+| `EstablishmentService` | `ec.com.smx.bkp.city.repository.ICityRepository` | Dominio `establishment` |
+| `EstablishmentService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `establishment` |
+| `EstablishmentService` | `ec.com.smx.bkp.format.repository.IFormatRepository` | Dominio `establishment` |
+| `EstablishmentService` | `ec.com.smx.bkp.region.repository.IRegionRepository` | Dominio `establishment` |
+| `EstablishmentService` | `ec.com.smx.bkp.user.repository.IUserRepository` | Dominio `establishment` |
+| `FormatService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `format` |
+| `FormatService` | `ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository` | Dominio `format` |
+| `ChannelService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `inventory` |
+| `InventoryLocationCreateService` | `ec.com.smx.bkp.city.repository.ICityRepository` | Dominio `inventory` |
+| `VariantService` | `ec.com.smx.bkp.unit.repository.IUnitRepository` | Dominio `inventory` |
+| `RegionService` | `ec.com.smx.bkp.country.repository.ICountryRepository` | Dominio `region` |
+| `RoleService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `role` |
+| `UserRoleAssignmentService` | `ec.com.smx.bkp.subsidiary.repository.ISubsidiaryRepository` | Dominio `role` |
+| `UserRoleAssignmentService` | `ec.com.smx.bkp.user.repository.IUserRepository` | Dominio `role` |
+| `SubsidiaryService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `subsidiary` |
+| `UnitService` | `ec.com.smx.bkp.enterprise.repository.IEnterpriseRepository` | Dominio `unit` |
+
+La fuente ejecutable de este inventario es `bkp-root-core/src/test/resources/architecture/legacy-boundaries.txt`. La prueba impide referencias adicionales que el inspector pueda detectar; no elimina las existentes.

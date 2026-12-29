@@ -1,5 +1,7 @@
 # Investigación para Booking integrado
 
+**27-12-2026 — reunión WM:** se contrastó la transcripción disponible con especificación, tareas y Figma. Ver [análisis y marcas de tiempo](analisis-transcripcion-wm.md). Confirma inventario previo a la oferta, los tres contextos y la distinción entre cotización y reserva; identifica dudas sobre variantes no visibles, caras relacionadas y capacidad compartida. Se mencionan Gemini/Vertex y planometría como contexto, sin acreditar contratos, acceso ni aprobación de integración.
+
 > **Actualización de alcance:** este análisis se complementa con el backend `D:\Mbrion\1\SDD 2\bkp-root` y el plan integrado. Los hallazgos frontend se conservan como evidencia de partida.
 
 **Fecha:** 2026-12-09 | **Base de implementación:** `../starterkit`

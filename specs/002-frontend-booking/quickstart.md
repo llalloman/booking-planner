@@ -1,5 +1,9 @@
 # Validación TDD integrada de Booking
 
+> **Referencia funcional:** para el orden del recorrido y los criterios aún por acordar, consultar [análisis de la transcripción WM](analisis-transcripcion-wm.md) y T210–T214 en [tareas](tasks.md). La demostración local y la reserva real tienen evidencias separadas.
+
+> **Lectura del estado:** las entradas de este documento son un historial fechado y algunas describen limitaciones que cambiaron después. Para la prioridad vigente y el estado de las tareas consultar [tasks.md](tasks.md); para servicios externos, [dependencias-servicios-cf.md](dependencias-servicios-cf.md). Las integraciones, los permisos y el recorrido solo se consideran verificados cuando existe evidencia explícita.
+
 El flujo completo incluye backend `D:\Mbrion\1\SDD 2\bkp-root` y frontend `D:\Mbrion\1\SDD 2\starterkit`. Aplicar RED → GREEN → REFACTOR en cada repositorio para el mismo criterio, después validar el contrato entre ambos.
 
 ## Diagnóstico local de tablas de catálogo
@@ -10,7 +14,15 @@ Desde la raíz del backend, configurar `SSBKPT_SCHEMA_DB_URL`, `SSBKPT_SCHEMA_DB
 .\gradlew.bat :bkp-root-services:inspectSsbkptSchema --no-daemon
 ```
 
-El comando acepta una URL PostgreSQL de una base local nombrada, compara las tablas de `public` con la lista utilizada por el inicializador y consulta las restricciones de `ssbkptactivo`, `ssbkptcontexto` y `ssbkptactivocontexto`. Muestra nombre, tipo, estado de validacion y definicion de cada restriccion, asi como la definicion, unicidad y validez de los indices de esas tablas, sin leer registros ni modificar el esquema. La salida no verifica todas las columnas, permisos ni la suficiencia de restricciones e indices. Si `public` contiene tablas, el inicializador de base vacia no es aplicable. La comparacion no autoriza una migracion ni demuestra que las operaciones funcionen.
+El comando acepta una URL PostgreSQL de una base local nombrada y compara las tablas de `public` con la lista utilizada por el inicializador. Presenta columnas, restricciones e indices de tablas `ssbkpt`, ademas de vistas, vistas materializadas, secuencias y tablas externas en `public`, sin leer registros ni modificar el esquema. El inicializador para una base vacia rechaza la presencia de cualquiera de esas relaciones, incluidas tablas ordinarias o particionadas. El diagnostico muestra metadatos: no compara automaticamente el modelo Java, ni valida permisos o suficiencia de restricciones e indices. La comparacion no autoriza una migracion ni demuestra que las operaciones funcionen.
+
+Para comparar una base local existente con las entidades enumeradas en la unidad de persistencia aislada, configurar las mismas variables con un usuario PostgreSQL de solo lectura y ejecutar:
+
+```powershell
+.\gradlew.bat :bkp-root-services:validateSsbkptSchema --no-daemon
+```
+
+Esta tarea configura Hibernate con `validate` y no ejecuta el inicializador de creación. Una discrepancia provoca un error y puede impedir que se informen las siguientes; volver a ejecutar tras analizarla. Su alcance es el de la validación de Hibernate: no verifica datos, permisos funcionales, índices ni todas las restricciones o reglas de negocio. La tarea está preparada pero aún no se ha ejecutado contra `booking3`; tampoco demuestra compatibilidad con ambientes compartidos.
 
 Las pruebas descritas son comandos para implementación. La primera línea base se ejecutó el 2026-12-09; resultados y fallos observados se registran a continuación.
 
@@ -861,3 +873,116 @@ asignación de activos exponen su estado expandido. Queda pendiente revisar el
 foco, la navegación con teclado y el anuncio efectivo con lector de pantalla;
 T165 continúa abierta.
 
+
+### Registro provisional de plataformas
+
+El registro desde el contexto de tipo `PLATAFORMA` está desactivado por defecto. Para una validación local controlada se necesitan el esquema generado mediante Hibernate, Keycloak y las protecciones de esquema de contexto y plataforma. La consulta requiere `bkp.inventory.platform-read-enabled=true` y `lecturaPlataformas=true`; el registro requiere también `bkp.inventory.platform-create-enabled=true` y `creacionPlataformas=true`. El permiso de creación `CONTEXT_CREATE` es provisional.
+
+Consultar las plataformas antes de registrar tipo, referencia de cuenta y URL. Si no se confirma la respuesta de guardado, revisar el listado antes de intentar nuevamente. La regla actual admite una plataforma activa por contexto y depende de que los demás procesos de escritura utilicen el mismo bloqueo. Esta integración todavía requiere validación con PostgreSQL y los permisos definitivos.
+
+### Dirección provisional de locales y emplazamientos
+
+Para una validación local controlada, generar el esquema con Hibernate y disponer de Keycloak y la protección de esquema de contextos y ubicaciones. La consulta requiere `bkp.inventory.location-read-enabled=true` y `lecturaUbicaciones=true`; el registro requiere además `bkp.inventory.location-create-enabled=true` y `creacionUbicaciones=true`. Seleccionar un contexto `LOCAL` o `EMPLAZAMIENTO`, consultar sus ubicaciones y registrar la dirección y, opcionalmente, las referencias textuales de provincia, zona y reputación, además de latitud y longitud en grados decimales. Las coordenadas deben ingresarse juntas y admiten hasta siete decimales. La ciudad es opcional y su consulta usa el catálogo global, que requiere perfil administrador. El catálogo filtra por país antes de paginar y permite buscar por nombre de ciudad. Si no se confirma el resultado, revisar la consulta antes de intentar nuevamente. Esta funcionalidad y sus permisos provisionales aún no se han validado con PostgreSQL y Keycloak.
+
+Para validar la edición local de una ubicación, habilitar además `bkp.inventory.location-update-enabled=true` y `edicionUbicaciones=true`, junto con las opciones de lectura y creación del servicio de ubicaciones. La operación exige la capacidad provisional `CONTEXT_UPDATE`; una revisión desactualizada rechaza el cambio y requiere volver a consultar antes de editar.
+
+Para validar la edición local de plataformas, habilitar `bkp.inventory.platform-update-enabled=true` y `edicionPlataformas=true`, junto con las opciones de lectura y creación del servicio. La capacidad provisional requerida es `CONTEXT_UPDATE`. Para conservar la referencia de cuenta, dejar desmarcada su modificación; para borrarla, marcar la opción y dejar el campo vacío. Ante un conflicto o resultado incierto, volver a consultar antes de editar.
+
+Mientras se guarda una ubicación o plataforma, el catálogo mantiene abierto el detalle y bloquea el cambio de contexto. Si el resultado no se confirma, permite consultar el detalle o elegir «Cerrar y revisar después»; al volver a abrirlo se debe consultar antes de guardar nuevamente. Estas protecciones de interfaz no sustituyen la validación de concurrencia del backend.
+
+### Revisión de paquetes en cotización simulada
+
+Al seleccionar paquetes de demostración, la vista de propuesta indica los componentes compartidos y permite volver a la selección. Si cambia la composición o la cantidad de un paquete seleccionado, se debe preparar de nuevo la vista previa. La demanda y la disponibilidad siguen pendientes de validación por el servicio; esta vista no crea cotizaciones ni reservas reales.
+
+### Caso transversal y esquema local aislado — 22 de diciembre de 2026
+
+- Se creó la base local `booking_demo_20261222` y se arrancó el backend con perfil `CONSOLA` y `SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/booking_demo_20261222`. Hibernate generó 46 tablas en `public`; se comprobó la presencia de empresa, país, canal, medio, variante, activo, contexto, asignación, período, capacidad, paquete, campaña e ítem. La consulta de salud respondió HTTP 200. El proceso iniciado para esta comprobación se detuvo; la base aislada permanece disponible.
+- En las tablas principales se observaron claves foráneas y comprobaciones de fechas en contexto y asignación, pero no restricciones `UNIQUE` en esas tablas. Esta revisión no acredita unicidad, exclusión de solapamientos, concurrencia ni integridad en ambientes existentes. No se ejecutó el recorrido autenticado ni se registraron datos de negocio.
+- El frontend de demostración conserva en memoria, para el mismo usuario y sesión, una fotografía de campaña, cliente y elementos al preparar una propuesta simulada. Operación y Reportes muestran esa fotografía, indicando que no existe una reserva ni plan real y que los indicadores ilustrativos no se calculan desde ella. Al iniciar una campaña nueva o cambiar de identidad se descarta. La compilación de Angular finalizó correctamente; no se ejecutaron pruebas automatizadas.
+- El servicio Keycloak respondió a la configuración pública del realm local; falta un usuario de demostración y el enlace con la empresa para comprobar el recorrido autenticado. El backend se arrancó sin habilitar el modo de permisos provisionales ni las operaciones opcionales de escritura.
+
+### Preparación del acceso local para el caso transversal
+
+Se identificó en el realm local la cuenta activa `dnaranjo`, con rol `ADMIN`. En la base aislada se cargaron un país y una empresa sintéticos mediante [datos-caso-local.sql](datos-caso-local.sql). El archivo se limita a `booking_demo_20261222`, aborta si esos identificadores ya existen y no altera el esquema. El perfil de usuario interno debe resolverse al iniciar sesión mediante el endpoint existente.
+
+Para el catálogo local se inició el backend con `CONSOLA`, la URL de la base aislada, Keycloak local y el permiso provisional restringido al sujeto de `dnaranjo` y a la empresa de ejemplo. El backend quedó limitado a `127.0.0.1`; no usar esta configuración para producción. La configuración Angular `local-real` permite ejecutar `npx ng serve --configuration local-real --host 127.0.0.1` sin cambiar el modo de demostración habitual de `development`. En este modo se usan adaptadores reales; los módulos que solo disponen de mocks pueden no mostrar datos.
+
+La raíz del frontend y la salud del backend respondieron HTTP 200; la consulta de canales sin token respondió HTTP 401. El inicio de sesión y las escrituras autenticadas aún no se han verificado. No se han concedido capacidades generales para campañas mediante el adaptador provisional de inventario. Para reiniciar el backend se requieren las mismas variables de perfil, URL, emisor de Keycloak y alcance provisional utilizadas en la sesión local; las credenciales de acceso no deben incluirse en este documento.
+
+**Índice de identidad local:** el primer inicio de sesión llegó al servicio de perfil, que rechazó la creación con `User identity uniqueness is not configured`: Hibernate genera las tablas en esta configuración, pero la estrategia `SKIP` omite el índice único requerido para `identity_subject`. En la base aislada se comprobó que no hubiera duplicados ni un índice previo y se ejecutó `BACK/docs/migrations/V20261204__user_identity_subject_unique.sql`. El índice parcial protege los sujetos vinculados y permite usuarios sin identidad. Después del reintento se observó el perfil activo del usuario de prueba en esa base; el usuario confirmó el acceso y que ve la empresa y el formulario de canales. Esta operación solo se realizó en `booking_demo_20261222`; el registro de inventario y otros ambientes aún requieren comprobación. Se observó además que el manejador global devolvió HTTP 200 al representar el error del perfil; se agregó un manejador específico que conserva el código HTTP, pendiente de compilación y comprobación integrada.
+
+Desde PowerShell, en la raíz del backend y solo para este caso local:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = 'CONSOLA'
+$env:SPRING_DATASOURCE_URL = 'jdbc:postgresql://localhost:5432/booking_demo_20261222'
+$env:SERVER_ADDRESS = '127.0.0.1'
+$env:BKP_CATALOG_LOCAL_KEYCLOAK_ENABLED = 'true'
+$env:BKP_CATALOG_KEYCLOAK_ISSUER_URI = 'http://localhost:8082/realms/booking'
+$env:BKP_CATALOG_CHANNEL_DEMO_ENABLED = 'true'
+$env:BKP_CATALOG_CHANNEL_DEMO_SUBJECT = '51e2f7c1-4b00-4552-8a64-5ec1ec651803'
+$env:BKP_CATALOG_CHANNEL_DEMO_ENTERPRISE_ID = '61b795f4-3a51-4602-9b93-349b93d3e815'
+.\gradlew.bat :bkp-root-services:bootRun
+```
+
+**Primer canal persistido:** el usuario confirmó el acceso a la empresa de demostración y guardó un canal desde Angular. La consulta directa a `booking_demo_20261222` confirmó un canal activo para esa empresa, con código `1` y nombre `DEMO-CANAL`. Al consultar una lista vacía, el backend omitía `content`; el adaptador Angular se ajustó para admitirlo únicamente si los metadatos confirman que la página no tiene elementos. El servidor de desarrollo compiló el cambio. La creación de medios, variantes y activos continúa en validación; no se ejecutaron pruebas automatizadas en esta iteración.
+
+**Registro de medio pendiente de aclaraci?n:** el usuario indic? que guard? el medio de demostraci?n, pero la consulta posterior a `public.ssbkptmedio` en `booking_demo_20261222` no encontr? registros. El backend mantiene conexiones a esa base. No se da por verificada la persistencia ni se repite la operaci?n hasta identificar la pantalla y la respuesta observadas. T192 permanece abierta.
+
+**Medio persistido:** despu?s de confirmar el listado de canales, el usuario registr? un medio y la consulta a PostgreSQL confirm? c?digo `1`, nombre `1`, alcance `1`, modelo `ACTIVO` y contexto `LOCAL` activo, asociado al canal `1 ? DEMO-CANAL`. Son valores de demostraci?n introducidos en el formulario. La variante y el activo siguen pendientes de comprobaci?n para T192.
+
+**Variante persistida con aviso de resultado incierto:** el backend respondi? HTTP 201 y PostgreSQL confirm? `VARIANTE-DEMO` / `Variante demostraci?n` asociada al medio `1`, sin unidad ni medidas. Angular mostr? un aviso de resultado incierto. Se ajust? la comparaci?n de dimensiones opcionales para aceptar una propiedad omitida cuando la medida solicitada es nula; la compilaci?n del servidor de desarrollo termin? correctamente. La causa exacta del aviso y la confirmaci?n visual de la variante siguen pendientes de comprobaci?n. No repetir el registro.
+
+**Consulta de variante:** el usuario confirm? que `VARIANTE-DEMO` aparece en la interfaz tras aceptar campos opcionales omitidos en el listado. La creaci?n futura sin medidas sigue pendiente de comprobaci?n para confirmar el ajuste de la respuesta de escritura.
+
+**Caso de inventario T192:** el usuario registro y visualizo `ACTIVO-DEMO` con propiedad `Propio`, movilidad `Fijo` y condicion `Bueno`. La consulta PostgreSQL confirmo la cadena `ACTIVO-DEMO -> VARIANTE-DEMO -> medio 1 -> canal 1 / DEMO-CANAL` en `booking_demo_20261222`. La variante se persistio pese al aviso inicial de resultado incierto y ahora se muestra en Angular; la correccion de la respuesta de creacion aun requiere confirmacion en una operacion futura. Esta evidencia no acredita asignacion de contexto, disponibilidad ni reserva.
+
+**T193 - preparacion local:** Hibernate creo las tablas de contexto y asignacion, con fechas de asignacion obligatorias y el check `ck_asset_context_dates`. Tras confirmar que ambas tablas estaban vacias en `booking_demo_20261222`, se ejecuto [protecciones-contexto-local.sql](protecciones-contexto-local.sql): agrega las restricciones unicas de las claves de solicitud y una exclusion PostgreSQL de periodos activos con ambos extremos inclusivos. El script rechaza otras bases y datos previos; requiere `btree_gist`. [sucursal-caso-local.sql](sucursal-caso-local.sql) creo la sucursal sintetica de la empresa de demostracion. No se modificaron ambientes compartidos.
+
+Para el backend local se mantienen las variables de arranque anteriores y se agregan `BKP_INVENTORY_CONTEXT_SCHEMA_ENABLED=true`, `BKP_INVENTORY_ASSET_CONTEXT_HISTORY_ENABLED=true`, `BKP_INVENTORY_ASSET_CONTEXT_WRITE_ENABLED=true` y `BKP_INVENTORY_CONTEXT_CREATE_ENABLED=true`. El frontend `local-real` habilita las pantallas correspondientes. El backend reinicio y la salud respondio HTTP 200; la asignacion desde la interfaz aun esta pendiente. Para otros ambientes se requiere inspeccionar y planificar sus propias protecciones y recuperacion.
+
+### Contextos asociados a locales — avance 28-12-2026
+
+En `CONSOLA`, reiniciar el backend para que Hibernate incorpore la referencia `establishment_uuid` de `ssbkptcontexto` en la base PostgreSQL local configurada. La base debe existir previamente. El resultado del arranque y la creación de la columna aún no se han comprobado en esta entrega; `update` no garantiza actualizar restricciones únicas preexistentes.
+
+Para crear contextos en el flujo de Inventario debe estar habilitada la bandera `BKP_INVENTORY_CONTEXT_CREATE_ENABLED=true`, con Keycloak y una asignación que conceda `CONTEXT_CREATE` en la empresa. Al seleccionar `LOCAL`, se debe elegir un local activo cuya empresa, filial y formato coincidan con los seleccionados. La selección no requiere permisos de administrador global; utiliza un catálogo paginado protegido por esa capacidad. Los tipos `EMPLAZAMIENTO` y `PLATAFORMA` no solicitan local.
+
+Los contextos `LOCAL` anteriores sin referencia permanecen sin asociar. Las nuevas asignaciones de activos a esos contextos se rechazan hasta su conciliación. No se han borrado ni actualizado datos existentes durante la implementación.
+
+Administración → Locales → **Ver activos** consulta las asignaciones vigentes a una fecha. Requiere `ASSET_READ` en la empresa o filial del local. La lista no representa disponibilidad para reserva; si el usuario no tiene alcance, el servidor no revela el local. La consulta integrada con PostgreSQL y Keycloak está pendiente de comprobación.
+
+La lista de locales permite buscar por nombre o código. Al registrar uno, las opciones de formatos se consultan para la empresa y filial seleccionadas, y las ciudades para el país de la empresa con región activa. Estos filtros se aplican antes de paginar. El enlace hacia Inventario conserva el local, obtiene su empresa si el usuario tiene `CHANNEL_READ` y limita a él los contextos del selector de asignación; canal, medio y variante se seleccionan manualmente. El enlace «Volver al local» abre nuevamente su ficha. Reiniciar el backend para disponer de la consulta de alcance. El recorrido aún no ha sido comprobado con PostgreSQL y Keycloak.
+
+**Contexto local persistido:** el usuario registro `CTX-DEMO` / `Contexto demostracion`, tipo `LOCAL`, en `SUC-DEMO`. El backend respondio HTTP 201 y PostgreSQL confirmo el registro, aunque Angular mostro resultado incierto. Se ajusto la normalizacion de campos opcionales omitidos en respuestas de contexto y asignacion; la confirmacion visual y una nueva escritura siguen pendientes. No repetir el registro del contexto.
+
+**T193 completada en el caso local:** PostgreSQL confirma la asignacion activa `ACTIVO-DEMO` / `CTX-DEMO` del 2027-01-01 al 2027-01-31, con ambos dias incluidos. El check de fechas, las restricciones unicas de solicitud y la exclusion de periodos activos se comprobaron en la base aislada. El bloqueo transaccional de Java coordina los escritores que lo utilizan; la exclusion instalada protege tambien frente a escrituras externas que respeten el esquema. No se han verificado ambientes compartidos ni se ejecutaron pruebas de concurrencia.
+
+**T194 - preparacion local:** el servicio de borradores de periodo exige un medio `CAPACIDAD` o `HIBRIDO`; el medio `1` del activo existente es `ACTIVO`, por lo que se requiere un medio adicional compatible. En la base local vacia de periodos se instalo [proteccion-periodo-local.sql](proteccion-periodo-local.sql), que agrega la unicidad de medio y clave de solicitud exigida por el servicio. El backend se reinicio con las variables locales previas mas `BKP_CATALOG_PERIOD_READ_ENABLED=true` y `BKP_INVENTORY_PERIOD_WRITE_ENABLED=true`; `local-real` habilita la lectura y creacion de borradores. Un borrador no publica capacidad ni reserva inventario. El registro integrado, capacidad y paquete siguen pendientes; la escritura de capacidad y paquetes no esta disponible en el flujo real revisado.
+
+**Medio para T194:** el usuario registro `MEDIO-CAP-DEMO`, modelo `HIBRIDO`, alcance `Local` y contexto `LOCAL`; PostgreSQL confirmo su asociacion al canal `1 / DEMO-CANAL`. Es un medio adicional al medio `1` del activo existente. El borrador de periodo para este medio aun esta pendiente.
+
+**Periodo T194 persistido:** el usuario registro y visualizo `PERIODO-DEMO` de tipo `MENSUAL`, desde 2027-01-01 hasta 2027-01-31, en estado `BORRADOR`. PostgreSQL confirma su relacion con `MEDIO-CAP-DEMO` y `CTX-DEMO`. No hay capacidad activa registrada en ese periodo. Se habilito la consulta local con `BKP_CATALOG_CAPACITY_READ_ENABLED=true` y `lecturaCapacidad=true`; su comprobacion desde la interfaz sigue pendiente. La escritura o publicacion de capacidad y la persistencia de paquetes no estan implementadas en este recorrido.
+
+**Consulta integrada de capacidad:** el usuario abrio la capacidad de `PERIODO-DEMO` y confirmo el mensaje de lista vacia. La consulta de PostgreSQL tambien encontro cero capacidades activas para el periodo. Angular informa que el registro de capacidad aun no esta disponible. T194 sigue abierta: quedan por resolver la captura/publicacion de capacidad y el paquete del caso, con sus reglas y procedencia identificadas.
+
+**Orientación en formularios:** la asignación de contexto y el borrador de período indican que debe pulsarse «Seleccionar contexto» en la lista antes de guardar. El formulario del período también muestra el motivo cuando la fecha final precede a la inicial. Estas mejoras responden a la dificultad observada durante el recorrido local; no habilitan escritura de capacidad ni modifican las reglas de asignación.
+
+**Capacidad en borrador, avance T194:** el usuario aceptó provisionalmente permitir cero, decimales para unidades divisibles y un registro por período, variante y unidad. El mapeo Java incorpora `draft_quantity` y `request_key`; Hibernate actualizó ambas columnas en la base aislada. La estrategia local `SKIP` no crea restricciones únicas al actualizar tablas existentes, por lo que [proteccion-capacidad-local.sql](proteccion-capacidad-local.sql) las añadió solo en `booking_demo_20261222`, después de comprobar que la tabla no contenía capacidades. La API local de creación exige ambas restricciones, autorización, referencias activas y compatibles y período en borrador; admite como límite provisional tres decimales y hasta 18 dígitos enteros. El formulario permite seleccionar variante y unidad; en la primera versión, la clave de una solicitud incierta se perdía al recargar o cerrar la pestaña; la restricción de combinación impide duplicar el mismo período, variante y unidad, pero será necesario consultar el listado tras una respuesta incierta. El permiso de demostración sigue limitado al sujeto y empresa configurados y a llamadas locales. El recorrido autenticado, la edición con revisión, la precisión configurable por medio, publicación, disponibilidad y paquete permanecen pendientes. No se ha acreditado concurrencia ni autorización definitiva.
+
+**Recuperación de solicitudes de capacidad:** Angular conserva en `sessionStorage` la clave y los datos de una solicitud antes de enviarla, asociados al usuario y período. Si la respuesta no llega o se recarga la misma pestaña, ofrece reintentar los mismos datos y bloquea otra creación hasta resolverla; comprueba el contenido guardado antes de enviar y antes de limpiarlo. Si el almacenamiento no está disponible o es inconsistente, bloquea el envío y solicita revisar la capacidad. Cerrar la pestaña o borrar su almacenamiento puede perder el reintento; otras pestañas no lo comparten. La unicidad de la base evita duplicar la combinación de período, variante y unidad. Este mecanismo no sustituye una validación integrada ni las pruebas de concurrencia; T194 sigue abierta.
+
+**Comprobación de una solicitud incierta:** el formulario ofrece «Comprobar si se registró». La API local consulta la clave junto con el usuario y las referencias del alcance, sin modificar el registro. Si encuentra la creación, limpia la solicitud de la pestaña y vuelve a consultar el listado; la cantidad o el estado pudieron cambiar y la comprobación no acredita la cantidad original. Si no encuentra una coincidencia o falla la consulta, conserva la solicitud: un resultado negativo no descarta una operación todavía en curso. Esta recuperación aún debe comprobarse en el recorrido autenticado.
+
+**Selección de capacidad:** el formulario de creación permite buscar variantes y unidades por código o nombre. Cuando la respuesta autorizada de la variante incluye una unidad asignada, muestra su nombre y deshabilita las unidades distintas; si no se devuelve el identificador, la interfaz no asume si la variante carece de unidad o si el dato no está disponible. El backend conserva la validación definitiva. El recorrido integrado con una variante y unidad del caso permanece pendiente.
+
+El formulario permite cerrarlo para revisar el listado ante un resultado incierto. Esa acción no elimina la solicitud guardada; al abrirlo de nuevo en la misma pestaña se recupera y se muestran la cantidad y las referencias de variante y unidad. Si el catálogo cargado no contiene alguna referencia, se muestra su identificador.
+
+**Edición de capacidad, avance T194:** se incorporaron la revisión en la lectura, la operación local de actualización y un formulario de edición para cantidades en borrador. El backend vuelve a validar autorización, referencias, alcance, estado del período y compatibilidad de unidad; rechaza revisiones obsoletas y registros que ya tienen cantidad publicada. Si la respuesta no confirma el resultado, la interfaz pide consultar de nuevo antes de continuar. Falta comprobar el flujo autenticado con una unidad y variante del medio de demostración; la publicación, disponibilidad y paquete permanecen pendientes.
+
+**Paquete ilustrativo para T194:** en la configuración `local-real`, Inventario → Paquetes abre un catálogo simulado independiente con `PAQ-DEMO` y referencias ilustrativas `ACTIVO-DEMO` y `PERIODO-DEMO`. Permite además preparar paquetes temporales con componentes y cantidades de ejemplo en memoria. La pantalla identifica su origen y advierte que no consulta los registros reales, no comprueba disponibilidad y no envía paquetes al servidor. La opción está desactivada en la configuración real general. Los borradores se pierden al recargar o cambiar de identidad y todavía no se transfieren a campañas en modo real. La escritura real de paquetes y su integración con el recorrido permanecen pendientes.
+
+**Campaña de demostración local, avance T195:** desde Inventario → Paquetes se puede abrir `/campanas/demostracion` en `local-real`. La ruta ofrece el caso ilustrativo `PAQ-DEMO` y los paquetes temporales creados durante la misma sesión de navegación, junto al cliente y condiciones de ejemplo. Su propuesta permanece simulada: no consulta capacidad real, no persiste una campaña ni genera reservas o documentos. La ruta está separada de `/campanas`, requiere la sesión existente y no se registra en producción. El paso de campaña y la conservación del caso hacia operación aún requieren un recorrido integrado; T194 y T195 siguen abiertas.
+
+**Continuidad hacia operación, avance T196–T197:** una propuesta simulada preparada en `/campanas/demostracion` enlaza con `/operacion/demostracion` en `local-real`. La vista muestra la campaña, cliente y elementos de la fotografía temporal de la sesión y permite preparar una revisión ilustrativa para un elemento seleccionado. Las marcas y el comentario se conservan en memoria para el reporte; no se cargan archivos, crean tareas ni registran o aprueban evidencias. Cambiar de usuario o de caso limpia la revisión. Sin propuesta preparada se informa el estado vacío. La ruta queda fuera de producción.
+
+**Reporte del caso, avance T197:** desde operación se abre `/reportes/demostracion`, limitado a `local-real`. Presenta la misma propuesta y la revisión de ejemplo cuando existe, y permite introducir una condición financiera ilustrativa. La condición se conserva en memoria hasta cambiar de identidad, preparar otro caso o recargar, sin inferir pagos ni consultar facturas; el reporte no calcula ocupación ni valor contratado. El recorrido integrado y los servicios financieros y de reportes reales siguen pendientes.

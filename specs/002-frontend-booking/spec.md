@@ -23,6 +23,12 @@ Varias vistas usan datos locales dispersos; `docs/sdd-mocks/*.json` son fixtures
 
 ## Historias y requisitos
 
+### Aclaraciones de dominio de la reunión de trabajo
+
+La [revisión de la transcripción](analisis-transcripcion-wm.md) identifica la fuente y su alcance. La oferta se organiza por canal y medio, con variantes cuando existan, y se ubica en un contexto local, emplazamiento o plataforma. La jerarquía y los datos oficiales de locales deben contrastarse con CF. La consulta, preselección y cotización no consumen inventario; la confirmación de reserva es la operación que lo compromete tras la validación correspondiente.
+
+Los medios sin variantes comerciales visibles, la relación entre caras y estructura física, la capacidad compartida de una edición y los controles de posible duplicidad requieren decisión de producto; no se impone una representación técnica definitiva. La integración de planometría fue descrita para una fase posterior y no se incorpora como dependencia del primer recorrido sin una decisión posterior.
+
 ### Historia 1: evolucionar las pantallas existentes
 Como usuario del sistema, quiero completar las capacidades de Booking en las pantallas existentes para conservar una experiencia coherente y aprovechar la navegación ya implementada.
 

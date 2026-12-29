@@ -32,7 +32,9 @@ Se aplica TDD a servicios, componentes, guards, estados de UI y contratos: escri
 - Los ocho archivos de pruebas existentes ofrecen base para extender tests Jasmine/Karma. `package.json` define `npm test` y `npm run build`; no se ejecutaron en este plan.
 - `docs/sdd-mocks/escenario-base.json` y `escenarios.json` contienen fixtures sin endpoints y aún no están conectados como providers de Angular. Componentes también tienen datos locales dispersos.
 - No hay contratos CF entregados según el análisis. Diseñar puertos/adapters temporales y fallos tipados, sin inferir endpoints orientativos como APIs reales.
-- La carpeta Figma tiene recursos identificados, pero la revisión de imágenes/ZIP y la versión aprobada quedan pendientes. El plan no presume fidelidad visual aprobada.
+- La [revisión integral de Figma](revision-integral-menus-figma.md) inspeccionó 139 imágenes, incluidas las de tres ZIP, principalmente mediante láminas de contacto. La versión aprobada y la comparación individual de interacción con la aplicación permanecen pendientes; el plan no presume fidelidad visual aprobada.
+
+**Actualización de reunión:** [análisis de transcripción WM](analisis-transcripcion-wm.md). Avanzar con una cadena de datos de inventario, búsqueda, cotización y reserva; distinguir las variantes comerciales visibles de su representación técnica, y conservar las reglas no acordadas en estado pendiente. La planometría no bloquea el primer recorrido. Los cambios se trazan a T210–T214.
 
 ## Puertas de constitución
 
@@ -143,6 +145,9 @@ La preparación local y el refinamiento visual pueden continuar mientras se gest
 
 ## Riesgos y decisiones pendientes
 
+- **Ejecución hasta cierre — 27-12-2026:** [plan-ejecucion-cierre-2027.md](plan-ejecucion-cierre-2027.md) concreta la salida de T194, los entregables T195–T200, la ruta crítica del producto y las ventanas hacia ambos hitos. Las fechas requieren estimación y capacidad confirmadas; no modifican los criterios de aceptación ni cierran tareas por adelantado.
+- **Servicios CF y ejecución transversal — 27-12-2026:** usar [dependencias-servicios-cf.md](dependencias-servicios-cf.md) como registro de las once necesidades propuestas en el PDF y de las adiciones de consulta de clientes anunciantes y sectores no endémicos. Los contratos, responsables, accesos y fechas están por confirmar. T200–T209 hacen trazable la gestión y el trabajo independiente. Priorizar el recorrido T194–T198 con mocks identificados cuando no haya servicio real; no confundir la demostración con la entrega final ni exigir la integración CF para avanzar trabajo local autorizado.
+- **Propiedad y relación de catálogos:** CF conserva el maestro de clientes/proveedores; Booking administra habilitación, permisos, empresas y formatos propios. Confirmar la equivalencia entre formato local y referencia oficial, las coordenadas de locales y la jerarquía comercial. El PDF no constituye un contrato aprobado ni acredita disponibilidad de los datos.
 - **Ambientes**: URL productivas de API/Keycloak, CORS, TLS, origen permitido y proceso de configuración; revisar que build productivo no permita configuración mock.
 - **Keycloak/perfil**: roles de prueba y claims; perfil local, edición/correo y discrepancias con identidad requieren endpoint y decisión.
 - **API**: OpenAPI, errores, revisión/ETag, paginación, búsqueda, autorización y contratos aún por confirmar.

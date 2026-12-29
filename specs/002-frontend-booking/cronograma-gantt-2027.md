@@ -1,6 +1,25 @@
 # Cronograma propuesto: CF Media Booking Planner
 
+**Trazabilidad WM, 27 de diciembre:** T210–T214 complementan las actividades existentes de inventario, disponibilidad y reserva; ver [análisis](analisis-transcripcion-wm.md). No se alteran los hitos ni se asignan fechas o responsables aún no confirmados.
+
 **Actualizado:** 16 de diciembre de 2026. **Horizonte:** 16 de diciembre de 2026 al 1 de marzo de 2027.
+
+**Replanificación operativa, 22 de diciembre de 2026:** se prioriza un caso transversal común para la demostración. El desglose ejecutable T189–T199 está en [tasks.md](tasks.md); los plazos originales de ambos hitos se conservan. Las fechas por entrega siguen siendo ventanas propuestas y no representan porcentaje completado. La asignación nominal y la capacidad efectiva del equipo siguen pendientes.
+
+**Dependencias CF, 27 de diciembre de 2026:** la [matriz de servicios](dependencias-servicios-cf.md) y T200–T209 agregan seguimiento para identidad, clientes, clasificación, catálogos, comunicaciones, archivos e IA. El PDF analizado es una solicitud propuesta; no confirma entrega, contratos ni responsables. Se prioriza el caso transversal con mocks identificados mientras se gestionan los servicios reales. La reserva real y la aceptación de integraciones conservan sus criterios propios.
+
+Las diez filas adicionales para preparar en Jira están en [jira-dependencias-cf-2027.csv](jira-dependencias-cf-2027.csv), separado del cronograma anterior. Sus fechas son objetivos internos propuestos, no compromisos de CF. Antes de importar, revisar incidencias existentes para evitar duplicados; los vínculos entre tareas y bloqueos deben configurarse en Jira. El borrador de la comunicación está en [borrador-solicitud-servicios-cf.md](borrador-solicitud-servicios-cf.md) y no se ha enviado.
+
+| Ventana | Resultado prioritario |
+|---|---|
+| 22–30 diciembre | Línea base, entorno local y datos del caso. |
+| 4–8 enero | Catálogo e inventario para el caso, con persistencia o mock identificado. |
+| 11–15 enero | Campaña, ítems, selección y cotización simulada del mismo caso. |
+| 18–22 enero | Recorrido integrado, correcciones, guion y ensayo. |
+| 25 enero | Presentación del primer entregable. |
+| 26 enero–12 febrero | Capacidad, tarifas, cotización y reserva reales. |
+| 15–26 febrero | Operación, integraciones, reportes y aceptación según alcance acordado. |
+| 1 marzo | Entrega total contra criterios aprobados. |
 
 ## Hitos y supuestos
 
